@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albino Learning</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0C6884">
+<style>
+:root{--t:#0C6884;--ink:#17232B;--bd:#D5E3E8;--bg:#F6FAFB}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--t);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 16px}
+header img{width:44px;height:44px;border-radius:50%}header small{display:block;opacity:.85}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--bd)}
+nav button{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer}
+nav button.on{background:var(--t);color:#fff;border-color:var(--t)}
+main{max-width:760px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card span,.muted{color:#4A5470;font-size:14px}
+form{display:flex;flex-direction:column;gap:8px}label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:4px}
+input,select,textarea{font:inherit;padding:11px;border:1px solid #BCD0D8;border-radius:10px;background:#fff;min-height:44px}
+button.go,.btn{background:var(--t);color:#fff;border:0;border-radius:12px;min-height:46px;padding:0 18px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn[aria-disabled=true]{background:#9DB5BF;pointer-events:none}.err{color:#B3261E}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="Albino logo"><div><b>Albino Learning</b><small>Learn Beyond Limits</small></div></header>
+<nav id="nav"></nav>
+<main id="view"></main>
+<script type="module" src="app.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>

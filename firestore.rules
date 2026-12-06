@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function role() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role; }
+    function staff() { return signedIn() && role() in ['teacher','admin']; }
+    function admin() { return signedIn() && role() == 'admin'; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || staff());
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'student';
+      allow update: if admin();
+    }
+    match /classes/{id} {
+      allow read: if signedIn();
+      allow write: if staff();
+    }
+    match /assignments/{id} {
+      allow read: if signedIn();
+      allow write: if staff();
+    }
+    match /submissions/{id} {
+      allow read: if signedIn() && (resource.data.studentId == request.auth.uid || staff());
+      allow create, update: if signedIn() && request.resource.data.studentId == request.auth.uid
+                            && request.resource.data.grade == null;
+      allow update: if staff();
+    }
+  }
+}
